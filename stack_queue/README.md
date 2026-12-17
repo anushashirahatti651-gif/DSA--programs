@@ -1,8 +1,11 @@
+
 #include <stdio.h>
 #define MAX 5
 
 int stack[MAX];
 int top = -1;
+
+// Push operation
 void push()
 {
     int value;
@@ -20,6 +23,8 @@ void push()
         printf("Element pushed successfully.\n");
     }
 }
+
+// Pop operation
 void pop()
 {
     if (top == -1)
@@ -33,7 +38,7 @@ void pop()
     }
 }
 
-
+// Display operation
 void display()
 {
     int i;
@@ -91,24 +96,3 @@ int main()
 
     return 0;
 }
---- STACK MENU ---
-1. Push
-2. Pop
-3. Display
-4. Exit
-
-Enter your choice: 1
-Enter value: 10
-Element pushed successfully.
-
-Enter your choice: 1
-Enter value: 20
-Element pushed successfully.
-
-Enter your choice: 3
-Stack elements are:
-20
-10
-
-Enter your choice: 2
-Deleted element: 20
