@@ -1,0 +1,174 @@
+
+#include <stdio.h>
+#include <stdlib.h>
+
+struct node
+{
+    int data;
+    struct node *left, *right;
+};
+
+struct node *create(int value)
+{
+    struct node *newnode;
+
+    newnode = (struct node *)malloc(sizeof(struct node));
+    newnode->data = value;
+    newnode->left = NULL;
+    newnode->right = NULL;
+
+    return newnode;
+}
+
+struct node *insert(struct node *root, int value)
+{
+    if(root == NULL)
+        return create(value);
+
+    if(value < root->data)
+        root->left = insert(root->left, value);
+    else if(value > root->data)
+        root->right = insert(root->right, value);
+
+    return root;
+}
+
+void search(struct node *root, int key)
+{
+    if(root == NULL)
+    {
+        printf("Element not found\n");
+        return;
+    }
+
+    if(root->data == key)
+        printf("Element found\n");
+    else if(key < root->data)
+        search(root->left, key);
+    else
+        search(root->right, key);
+}
+
+void inorder(struct node *root)
+{
+    if(root != NULL)
+    {
+        inorder(root->left);
+        printf("%d ", root->data);
+        inorder(root->right);
+    }
+}
+
+void preorder(struct node *root)
+{
+    if(root != NULL)
+    {
+        printf("%d ", root->data);
+        preorder(root->left);
+        preorder(root->right);
+    }
+}
+
+void postorder(struct node *root)
+{
+    if(root != NULL)
+    {
+        postorder(root->left);
+        postorder(root->right);
+        printf("%d ", root->data);
+    }
+}
+
+int main()
+{
+    struct node *root = NULL;
+    int choice, value;
+
+    while(1)
+    {
+        printf("\n--- BINARY SEARCH TREE ---\n");
+        printf("1. Insert\n");
+        printf("2. Search\n");
+        printf("3. Inorder\n");
+        printf("4. Preorder\n");
+        printf("5. Postorder\n");
+        printf("6. Exit\n");
+
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch(choice)
+        {
+            case 1:
+                printf("Enter value: ");
+                scanf("%d", &value);
+                root = insert(root, value);
+                break;
+
+            case 2:
+                printf("Enter value to search: ");
+                scanf("%d", &value);
+                search(root, value);
+                break;
+
+            case 3:
+                printf("Inorder: ");
+                inorder(root);
+                printf("\n");
+                break;
+
+            case 4:
+                printf("Preorder: ");
+                preorder(root);
+                printf("\n");
+                break;
+
+            case 5:
+                printf("Postorder: ");
+                postorder(root);
+                printf("\n");
+                break;
+
+            case 6:
+                return 0;
+
+            default:
+                printf("Invalid choice\n");
+        }
+    }
+}
+--- BINARY SEARCH TREE ---
+1. Insert
+2. Search
+3. Inorder
+4. Preorder
+5. Postorder
+6. Exit
+
+Enter your choice: 1
+Enter value: 50
+
+Enter your choice: 1
+Enter value: 30
+
+Enter your choice: 1
+Enter value: 70
+
+Enter your choice: 1
+Enter value: 20
+
+Enter your choice: 1
+Enter value: 40
+
+Enter your choice: 3
+Inorder: 20 30 40 50 70
+
+Enter your choice: 4
+Preorder: 50 30 20 40 70
+
+Enter your choice: 5
+Postorder: 20 40 30 70 50
+
+Enter your choice: 2
+Enter value to search: 40
+Element found
