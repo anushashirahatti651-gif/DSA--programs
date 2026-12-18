@@ -1,0 +1,156 @@
+Write a C program to implement an inorder threaded binary tree and perform inorder traversal without using recursion or a stack.
+
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node *left, *right;
+    int lthread, rthread;
+};
+
+struct Node* createNode(int data) {
+    struct Node* newNode =
+        (struct Node*)malloc(sizeof(struct Node));
+
+    newNode->data = data;
+    newNode->left = NULL;
+    newNode->right = NULL;
+    newNode->lthread = 1;
+    newNode->rthread = 1;
+
+    return newNode;
+}
+
+struct Node* insert(struct Node* root, int data) {
+    struct Node *ptr = root;
+    struct Node *parent = NULL;
+
+    while (ptr != NULL) {
+        if (data == ptr->data) {
+            printf("Duplicate value not allowed\n");
+            return root;
+        }
+
+        parent = ptr;
+
+        if (data < ptr->data) {
+            if (ptr->lthread == 0)
+                ptr = ptr->left;
+            else
+                break;
+        } else {
+            if (ptr->rthread == 0)
+                ptr = ptr->right;
+            else
+                break;
+        }
+    }
+
+    struct Node* newNode = createNode(data);
+
+    if (parent == NULL) {
+        root = newNode;
+    }
+    else if (data < parent->data) {
+        newNode->left = parent->left;
+        newNode->right = parent;
+        parent->lthread = 0;
+        parent->left = newNode;
+    }
+    else {
+        newNode->right = parent->right;
+        newNode->left = parent;
+        parent->rthread = 0;
+        parent->right = newNode;
+    }
+
+    return root;
+}
+
+struct Node* leftMost(struct Node* node) {
+    if (node == NULL)
+        return NULL;
+
+    while (node->lthread == 0)
+        node = node->left;
+
+    return node;
+}
+
+void inorder(struct Node* root) {
+    struct Node* ptr = leftMost(root);
+
+    printf("Inorder Traversal: ");
+
+    while (ptr != NULL) {
+        printf("%d ", ptr->data);
+
+        if (ptr->rthread == 1)
+            ptr = ptr->right;
+        else
+            ptr = leftMost(ptr->right);
+    }
+
+    printf("\n");
+}
+
+int main() {
+    struct Node* root = NULL;
+    int choice, data;
+
+    while (1) {
+        printf("\n1. Insert");
+        printf("\n2. Inorder Traversal");
+        printf("\n3. Exit");
+        printf("\nEnter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 1:
+                printf("Enter data: ");
+                scanf("%d", &data);
+                root = insert(root, data);
+                break;
+
+            case 2:
+                inorder(root);
+                break;
+
+            case 3:
+                exit(0);
+
+            default:
+                printf("Invalid choice\n");
+        }
+    }
+
+    return 0;
+}
+
+
+
+
+output:
+1. Insert
+2. Inorder Traversal
+3. Exit
+Enter your choice: 1
+Enter data: 20
+
+Enter your choice: 1
+Enter data: 10
+
+Enter your choice: 1
+Enter data: 30
+
+Enter your choice: 1
+Enter data: 5
+
+Enter your choice: 1
+Enter data: 15
+
+Enter your choice: 2
+Inorder Traversal: 5 10 15 20 30
+
+Enter your choice: 3
