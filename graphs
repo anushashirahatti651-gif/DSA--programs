@@ -1,0 +1,65 @@
+Write a C program to represent an undirected graph using an adjacency matrix and display the matrix.
+
+
+#include <stdio.h>
+
+int main() {
+    int graph[20][20];
+    int vertices, edges;
+    int i, j, u, v;
+
+    printf("Enter number of vertices: ");
+    scanf("%d", &vertices);
+
+    printf("Enter number of edges: ");
+    scanf("%d", &edges);
+
+    // Initialize adjacency matrix
+    for (i = 0; i < vertices; i++) {
+        for (j = 0; j < vertices; j++) {
+            graph[i][j] = 0;
+        }
+    }
+
+    // Read edges
+    for (i = 0; i < edges; i++) {
+        printf("Enter edge (u v): ");
+        scanf("%d %d", &u, &v);
+
+        if (u >= 0 && u < vertices &&
+            v >= 0 && v < vertices) {
+            graph[u][v] = 1;
+            graph[v][u] = 1;
+        } else {
+            printf("Invalid vertex!\n");
+            i--;
+        }
+    }
+
+    // Display adjacency matrix
+    printf("\nAdjacency Matrix:\n");
+
+    for (i = 0; i < vertices; i++) {
+        for (j = 0; j < vertices; j++) {
+            printf("%d ", graph[i][j]);
+        }
+        printf("\n");
+    }
+
+    return 0;
+}
+
+
+output:
+Enter number of vertices: 4
+Enter number of edges: 4
+Enter edge (u v): 0 1
+Enter edge (u v): 0 2
+Enter edge (u v): 1 2
+Enter edge (u v): 2 3
+
+Adjacency Matrix:
+0 1 1 0
+1 0 1 0
+1 1 0 1
+0 0 1 0
