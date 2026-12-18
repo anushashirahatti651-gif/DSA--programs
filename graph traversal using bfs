@@ -1,0 +1,86 @@
+Write a C program to represent a graph using an adjacency matrix and perform Breadth First Search (BFS) traversal starting from a given vertex.
+
+#include <stdio.h>
+
+int graph[20][20];
+int visited[20];
+int queue[20];
+int front = 0, rear = -1;
+
+void BFS(int start, int n) {
+    int i, vertex;
+
+    visited[start] = 1;
+    queue[++rear] = start;
+
+    printf("BFS Traversal: ");
+
+    while (front <= rear) {
+        vertex = queue[front++];
+        printf("%d ", vertex);
+
+        for (i = 0; i < n; i++) {
+            if (graph[vertex][i] == 1 &&
+                visited[i] == 0) {
+
+                visited[i] = 1;
+                queue[++rear] = i;
+            }
+        }
+    }
+}
+
+int main() {
+    int n, edges;
+    int i, u, v, start;
+
+    printf("Enter number of vertices: ");
+    scanf("%d", &n);
+
+    printf("Enter number of edges: ");
+    scanf("%d", &edges);
+
+    for (i = 0; i < n; i++) {
+        visited[i] = 0;
+        for (int j = 0; j < n; j++) {
+            graph[i][j] = 0;
+        }
+    }
+
+    for (i = 0; i < edges; i++) {
+        printf("Enter edge (u v): ");
+        scanf("%d %d", &u, &v);
+
+        if (u >= 0 && u < n && v >= 0 && v < n) {
+            graph[u][v] = 1;
+            graph[v][u] = 1;
+        } else {
+            printf("Invalid vertex!\n");
+            i--;
+        }
+    }
+
+    printf("Enter starting vertex: ");
+    scanf("%d", &start);
+
+    if (start < 0 || start >= n) {
+        printf("Invalid starting vertex!\n");
+        return 1;
+    }
+
+    BFS(start, n);
+
+    return 0;
+}
+
+output:
+Enter number of vertices: 5
+Enter number of edges: 5
+Enter edge (u v): 0 1
+Enter edge (u v): 0 2
+Enter edge (u v): 1 3
+Enter edge (u v): 1 4
+Enter edge (u v): 2 4
+Enter starting vertex: 0
+
+BFS Traversal: 0 1 2 3 4
