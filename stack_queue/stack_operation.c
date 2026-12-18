@@ -1,4 +1,4 @@
-
+This program performs Push, Pop, and Display operations using a linked list.
 #include <stdio.h>
 #include <stdlib.h>
 
